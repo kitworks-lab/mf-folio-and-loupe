@@ -1,0 +1,11 @@
+{
+  "name": "mf-folio-and-loupe",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "node serve.ts",
+    "build": "node main.ts",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

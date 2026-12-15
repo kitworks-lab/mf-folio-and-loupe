@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio &amp; Loupe — Archival Spot the Difference</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="cabinet" class="cabinet">
+    <header class="hud-bar" role="banner">
+      <div class="hud-brand">
+        <div class="brand-seal" aria-hidden="true">F&amp;L</div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Folio &amp; Loupe</h1>
+          <div class="plate-meta">
+            <span id="hud-plate-title" class="plate-name">Plate I · The Horologist's Atelier</span>
+            <span id="hud-plate-tier" class="plate-tier">Apprentice</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="plate-tabs" id="plate-tabs" aria-label="Archival Plates"></nav>
+
+      <div class="hud-progress" aria-live="polite">
+        <div class="remaining-badge" id="remaining-badge">
+          <span id="hud-remaining-count" class="remaining-num">8</span>
+          <span class="remaining-label">REMAINING</span>
+        </div>
+        <div class="pip-tray" id="hud-pips" aria-label="Discovered differences"></div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-box timer-box" id="timer-box">
+          <span class="metric-label">CHRONO</span>
+          <span id="hud-timer" class="metric-value">02:00</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">SCORE</span>
+          <span id="hud-score" class="metric-value">0</span>
+        </div>
+        <div class="streak-pill" id="hud-streak" data-active="false">×1</div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-hint" class="action-btn btn-hint" type="button" title="Smart Hint (H)">
+          <span class="keycap">H</span>
+          <span>HINT</span>
+          <span id="hud-hints-left" class="btn-badge">3</span>
+        </button>
+        <button id="btn-loupe" class="action-btn btn-loupe" type="button" aria-pressed="false" title="Toggle 2.2× Brass Loupe (Z or Right-Click Hold)">
+          <span class="keycap">Z</span>
+          <span>LOUPE</span>
+        </button>
+        <button id="btn-shuffle" class="icon-btn" type="button" aria-pressed="false" title="Toggle Shuffled Variation (S)">S</button>
+        <button id="btn-audio" class="icon-btn" type="button" aria-pressed="true" title="Toggle Audio (M)">♪</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-pressed="false" title="Pause (P)">❚❚</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart Plate (R)">↻</button>
+      </div>
+    </header>
+
+    <div class="urgency-track" aria-hidden="true">
+      <div id="urgency-fill" class="urgency-fill"></div>
+    </div>
+
+    <main class="stage" id="stage">
+      <section class="folio-panel" id="panel-left" aria-label="Original Plate">
+        <div class="panel-header">
+          <span class="panel-tag">ORIGINAL PLATE</span>
+          <span class="panel-coord" id="coord-left">X 300 · Y 260</span>
+        </div>
+        <div class="canvas-mat">
+          <canvas id="canvas-left" width="600" height="520" tabindex="0" aria-label="Original archival illustration"></canvas>
+        </div>
+      </section>
+
+      <section class="folio-panel" id="panel-right" aria-label="Altered Plate">
+        <div class="panel-header">
+          <span class="panel-tag panel-tag-altered">ALTERED PLATE</span>
+          <span class="panel-coord" id="coord-right">2.2× LOUPE READY</span>
+        </div>
+        <div class="canvas-mat">
+          <canvas id="canvas-right" width="600" height="520" tabindex="0" aria-label="Altered archival illustration"></canvas>
+        </div>
+      </section>
+
+      <div id="summary-overlay" class="summary-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="summary-card">
+          <div class="summary-eyebrow" id="overlay-eyebrow">ARCHIVAL INSPECTION COMPLETE</div>
+          <h2 class="summary-title" id="overlay-title">Plate Cleared</h2>
+          <div class="summary-subtitle" id="overlay-subtitle">Plate IV · Harbor Bookshop at Dusk</div>
+
+          <div class="summary-stars" id="overlay-stars" aria-label="Star rating"></div>
+
+          <div class="summary-stats">
+            <div class="stat-cell">
+              <span class="stat-label">FINAL SCORE</span>
+              <span class="stat-val" id="overlay-score">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">ACCURACY</span>
+              <span class="stat-val" id="overlay-accuracy">100%</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">TIME BONUS</span>
+              <span class="stat-val" id="overlay-bonus">+0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">FOUND</span>
+              <span class="stat-val" id="overlay-found">0/0</span>
+            </div>
+          </div>
+
+          <div class="summary-checklist-wrap">
+            <div class="checklist-header">INSPECTION LEDGER</div>
+            <ul class="summary-checklist" id="overlay-checklist"></ul>
+          </div>
+
+          <div class="summary-folio-progress" id="overlay-folio-progress"></div>
+
+          <div class="summary-actions">
+            <button id="btn-next-plate" class="primary-btn" type="button">Next Plate →</button>
+            <button id="btn-replay-shuffled" class="secondary-btn" type="button">Replay Shuffled</button>
+            <button id="btn-resume-pause" class="primary-btn" type="button" hidden>Resume Inspection</button>
+            <button id="btn-retry-plate" class="secondary-btn" type="button" hidden>Retry Plate</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="status-strip">
+      <div class="status-controls">
+        <span><strong>Click / Arrows + Space</strong> Inspect</span>
+        <span class="sep">·</span>
+        <span><strong>Right-Hold / Z</strong> 2.2× Brass Loupe</span>
+        <span class="sep">·</span>
+        <span><strong>H</strong> Smart Hint</span>
+        <span class="sep">·</span>
+        <span><strong>1–5</strong> Plates</span>
+        <span class="sep">·</span>
+        <span><strong>S</strong> Shuffle</span>
+      </div>
+      <div class="status-live">
+        <span id="hud-status-msg" class="status-msg">Inspect either plate to mark archival discrepancies.</span>
+        <span id="hud-seed-tag" class="seed-tag">EDITION #1</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
